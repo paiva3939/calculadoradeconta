@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora da Pizzaria</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      background-color: #fff8f0;
+      border: 2px solid #d33;
+      border-radius: 10px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #d33;
+    }
+
+    label {
+      font-weight: bold;
+      color: #333;
+    }
+
+    input, button {
+      margin: 8px 0;
+      padding: 10px;
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #2e8b57;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:hover {
+      background-color: #246b45;
+    }
+
+    .resultado {
+      margin-top: 20px;
+    }
+
+    .resultado input {
+      background-color: #ffe;
+      font-weight: bold;
+      border: 1px solid #aaa;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9em;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h2>🍕 Calculadora de Conta</h2>
+
+  <label>Valor total da conta (R$):</label>
+  <input type="number" id="valorConta" placeholder="Ex: 200">
+
+  <label>Desconto (%):</label>
+  <input type="number" id="desconto" placeholder="Ex: 10">
+
+  <label>Número de pessoas:</label>
+  <input type="number" id="qtdPessoas" placeholder="Ex: 4">
+
+  <button onclick="calcularConta()">Calcular</button>
+
+  <div class="resultado">
+    <label>Total com desconto (R$):</label>
+    <input type="text" id="campoTotal" readonly>
+
+    <label>Valor por pessoa (R$):</label>
+    <input type="text" id="campoPessoa" readonly>
+  </div>
+
+  <div class="footer">Feito com ❤️ para pizzarias brasileiras</div>
+
+  <script>
+    function calcularConta() {
+      const valorConta = parseFloat(document.getElementById("valorConta").value);
+      const desconto = parseFloat(document.getElementById("desconto").value);
+      const qtdPessoas = parseInt(document.getElementById("qtdPessoas").value);
+
+      if (isNaN(valorConta) || isNaN(desconto) || isNaN(qtdPessoas) || qtdPessoas <= 0) {
+        alert("⚠️ Preencha todos os campos corretamente.");
+        return;
+      }
+
+      const valorComDesconto = valorConta - (valorConta * desconto / 100);
+      const valorPorPessoa = valorComDesconto / qtdPessoas;
+
+      document.getElementById("campoTotal").value = valorComDesconto.toFixed(2);
+      document.getElementById("campoPessoa").value = valorPorPessoa.toFixed(2);
+    }
+  </script>
+</body>
+</html>
